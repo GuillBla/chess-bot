@@ -1,12 +1,93 @@
-# ♞ Chess Bot — jouer, comprendre, progresser
+<div align="center">
 
-Application web statique (déployable sur GitHub Pages) pour progresser aux échecs au-delà de 1200 Elo :
+# ♞ Chess Bot
 
-- **Jouer** contre Stockfish 17.1 réglable de 400 à 3000 Elo, avec indices **expliqués en français** (tactique, menaces, structure, plan, « pourquoi pas ce coup ? »).
-- **Analyse** d'une position ou d'un PGN avec explications par règles (aucune IA générative, aucune clé API).
-- **Professeur** : leçons interactives avancées (structures de pions, prophylaxie, finales de tours…) avec exercices vérifiés par Stockfish, et analyse de tes parties chess.com avec recommandations de leçons.
-- **Moteurs d'échecs** : comment fonctionnent Stockfish, Leela, AlphaZero, Torch, Maia…
-- **Mes statistiques** : évolution de l'Elo, ouvertures, résultats, via l'API publique chess.com (aucune connexion requise, juste le pseudo).
+**Chaque coup a une raison.**<br>
+Jouer contre Stockfish, comprendre ses erreurs et progresser aux échecs, en français, directement dans le navigateur.
+
+[![Déploiement](https://github.com/GuillBla/chess-bot/actions/workflows/deploy.yml/badge.svg)](https://github.com/GuillBla/chess-bot/actions/workflows/deploy.yml)
+![React 18](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![Stockfish 17.1](https://img.shields.io/badge/Stockfish-17.1_WASM-b27c4e)
+[![Licence GPLv3](https://img.shields.io/badge/licence-GPLv3-3a2a20)](LICENSE)
+
+### [▶ Essayer en ligne](https://guillbla.github.io/chess-bot/)
+
+<img src="docs/media/accueil.gif" width="860" alt="Page d’accueil : la partie de l’Opéra de Morphy se rejoue toute seule, coups commentés, jusqu’au mat">
+
+</div>
+
+Un moteur d'échecs donne le meilleur coup, rarement la raison. Chess Bot traduit l'analyse de Stockfish en phrases claires : menaces, tactiques, structure, plan. Il vise les joueurs qui veulent dépasser 1200 Elo.
+
+**Gratuit, sans compte, sans clé API et sans IA générative** : le moteur tourne dans ton navigateur et les explications sont produites par des règles.
+
+## Sommaire
+
+[Jouer](#jouer) · [Analyser](#analyser) · [Ouvertures](#ouvertures) · [Professeur](#professeur) · [Moteurs](#moteurs) · [Statistiques](#statistiques) · [Thème sombre et mobile](#thème-sombre-et-mobile) · [Lancer en local](#lancer-en-local)
+
+## Jouer
+
+Affronte Stockfish, réglable de 400 à 3000 Elo. Bloqué ? **Indice** montre le meilleur coup *et* explique ce qu'il fait, ce qu'il menace, le plan qui suit et pourquoi les autres coups sont moins bons.
+
+<img src="docs/media/jouer.gif" width="860" alt="Demande d’un indice : le coup Nxe5 est fléché et expliqué, puis joué, et le bot répond">
+
+## Analyser
+
+Colle une FEN ou un PGN : courbe d'évaluation, précision de chaque camp, coups classés (meilleur coup, imprécision, gaffe…) et explication du coup joué comme du meilleur coup.
+
+<img src="docs/media/analyse.gif" width="860" alt="Analyse coup par coup de la partie de l’Opéra, avec la courbe d’évaluation et l’explication du sacrifice de dame">
+
+## Ouvertures
+
+8 ouvertures, dont le Système de Londres, la Caro-Kann et la Slave, travaillées en trois temps : **comprendre** les idées, **explorer** l'arbre des variantes, **mémoriser** par répétition espacée (1, 3, 7, 16, 35 puis 90 jours).
+
+<img src="docs/media/ouvertures.gif" width="860" alt="Entraînement au Système de Londres : chaque coup est expliqué avant d’être joué">
+
+<details>
+<summary>Voir l'explorateur de variantes</summary>
+<br>
+<img src="docs/media/explorateur.png" width="860" alt="Explorateur de la Caro-Kann, variante d’avance, avec les réponses possibles de l’adversaire">
+</details>
+
+## Professeur
+
+11 leçons (structures de pions, prophylaxie, calcul, finales de tours…) et 34 exercices. Si tu trouves un autre bon coup que la solution prévue, Stockfish le vérifie et l'accepte. **Survole un coup cité** pour voir la position sur l'échiquier.
+
+<img src="docs/media/exercice.gif" width="860" alt="Exercice Lasker – Bauer 1889 : le double sacrifice de fous est trouvé, puis la solution est rejouée au survol">
+
+<details>
+<summary>Voir une page de leçon</summary>
+<br>
+<img src="docs/media/lecon.png" width="860" alt="Leçon sur les structures de pions, avec un diagramme annoté sur le pion isolé">
+</details>
+
+Le Professeur analyse aussi tes parties chess.com et recommande les leçons qui correspondent à tes erreurs.
+
+## Moteurs
+
+Une encyclopédie illustrée : comment réfléchissent Stockfish, Leela, AlphaZero, Torch ou Maia, avec des schémas à dérouler pas à pas et une démo du moteur en direct.
+
+<img src="docs/media/moteurs.png" width="860" alt="Schéma interactif de l’élagage alpha-bêta">
+
+## Statistiques
+
+Évolution de l'Elo, ouvertures, résultats et points faibles, à partir d'un simple pseudo chess.com.
+
+<img src="docs/media/stats.png" width="860" alt="Tableau de bord d’un joueur fictif : courbe d’Elo, ouverture préférée, point faible">
+
+<sub>Joueur et parties fictifs, générés pour la capture.</sub>
+
+## Thème sombre et mobile
+
+<table>
+<tr>
+<td width="56%"><img src="docs/media/sombre.png" alt="Accueil en thème sombre"></td>
+<td width="22%"><img src="docs/media/mobile-accueil.png" alt="Accueil sur mobile"></td>
+<td width="22%"><img src="docs/media/mobile.png" alt="Partie en cours sur mobile"></td>
+</tr>
+</table>
+
+Quatre thèmes d'échiquier (bois, analyse, club, marbre), sons et coordonnées se règlent dans le menu des préférences.
 
 ## Lancer en local
 
